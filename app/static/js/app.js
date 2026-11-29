@@ -397,6 +397,16 @@ function createMovieCard(movie) {
     meta.appendChild(yearSpan);
   }
 
+  // Runtime badge
+  if (movie.runtime) {
+    const runtimeSpan = document.createElement('span');
+    runtimeSpan.className = 'card-runtime';
+    const hours = Math.floor(movie.runtime / 60);
+    const mins = movie.runtime % 60;
+    runtimeSpan.textContent = hours > 0 ? `${hours}h ${mins}m` : `${mins}m`;
+    meta.appendChild(runtimeSpan);
+  }
+
   // Genre tags
   if (movie.genres && movie.genres.length > 0) {
     const genresWrap = document.createElement('div');

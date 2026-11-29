@@ -28,6 +28,7 @@ def init_db():
         jw_id TEXT,
         jw_title TEXT,
         jw_year INTEGER,
+        runtime INTEGER,
         poster_url TEXT,
         imdb_score REAL,
         genres TEXT,
@@ -35,6 +36,12 @@ def init_db():
         updated_at TEXT
     )
     """)
+
+    # Migration: ensure runtime column exists
+    cursor.execute("PRAGMA table_info(movies)")
+    columns = [row["name"] for row in cursor.fetchall()]
+    if "runtime" not in columns:
+        cursor.execute("ALTER TABLE movies ADD COLUMN runtime INTEGER")
     
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS offers (
@@ -189,6 +196,7 @@ def update_movie_justwatch_data(
     jw_id: Optional[str] = None,
     jw_title: Optional[str] = None,
     jw_year: Optional[int] = None,
+    runtime: Optional[int] = None,
     poster_url: Optional[str] = None,
     imdb_score: Optional[float] = None,
     genres: Optional[List[str]] = None,
@@ -208,6 +216,7 @@ def update_movie_justwatch_data(
             jw_id = ?,
             jw_title = ?,
             jw_year = ?,
+            runtime = ?,
             poster_url = ?,
             imdb_score = ?,
             genres = ?,
@@ -215,7 +224,7 @@ def update_movie_justwatch_data(
             updated_at = ?
         WHERE id = ?
         """,
-        (status, jw_id, jw_title, jw_year, poster_url, imdb_score, genres_json, overview, now_str, movie_id)
+        (status, jw_id, jw_title, jw_year, runtime, poster_url, imdb_score, genres_json, overview, now_str, movie_id)
     )
     
     # Replace offers
@@ -374,6 +383,9 @@ def get_movies(
     def get_sort_key(item):
         if sort_by == "release_year":
             val = item.get("release_year") or item.get("jw_year") or 0
+            return (val if val is not None else 0)
+        elif sort_by == "runtime":
+            val = item.get("runtime")
             return (val if val is not None else 0)
         elif sort_by == "imdb_score":
             val = item.get("imdb_score")

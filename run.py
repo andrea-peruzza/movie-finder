@@ -15,15 +15,10 @@ def open_browser(port):
 
 if __name__ == "__main__":
     port = 8000
-    print("==================================================================")
-    print("🎬 Letterboxd & JustWatch Italia — Watchlist Streaming Finder")
-    print("==================================================================")
-    print(f"Avvio del server su: http://127.0.0.1:{port}")
-    print("Premi Ctrl+C nel terminale per arrestare.")
-    print("==================================================================")
+    print("apertura di MOVIE-FINDER in corso...")
     
     # Auto-open browser
     if "--no-browser" not in sys.argv:
         threading.Thread(target=open_browser, args=(port,), daemon=True).start()
         
-    uvicorn.run("app.main:app", host="127.0.0.1", port=port, reload=False, log_level="info")
+    uvicorn.run("app.main:app", host="127.0.0.1", port=port, reload=False, log_level="warning")

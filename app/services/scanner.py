@@ -75,6 +75,7 @@ class ScannerService:
                             jw_id=result["jw_id"],
                             jw_title=result["jw_title"],
                             jw_year=result["jw_year"],
+                            runtime=result.get("runtime"),
                             poster_url=result["poster_url"],
                             imdb_score=result["imdb_score"],
                             genres=result["genres"],

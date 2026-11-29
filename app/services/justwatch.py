@@ -76,6 +76,7 @@ query GetSearchTitles($country: Country!, $languageIt: Language!, $languageEn: L
           title
           originalReleaseYear
           originalTitle
+          runtime
           posterUrl
           shortDescription
           scoring {
@@ -91,6 +92,7 @@ query GetSearchTitles($country: Country!, $languageIt: Language!, $languageEn: L
           title
           originalReleaseYear
           originalTitle
+          runtime
         }
         offers(country: $country, platform: WEB) {
           monetizationType
@@ -278,6 +280,7 @@ async def search_justwatch(
             "jw_id": str(best_node.get("id")),
             "jw_title": content.get("title"),
             "jw_year": content.get("originalReleaseYear"),
+            "runtime": content.get("runtime") or (best_node.get("contentEn") or {}).get("runtime"),
             "poster_url": poster_url,
             "imdb_score": imdb_score,
             "genres": genres,

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Letterboxd & JustWatch Italia — Film Disponibili Subito</title>
+  <title>movie-finder</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <!-- STYLESHEET WITH CACHE BUSTING -->
-  <link rel="stylesheet" href="/static/css/styles.css?v=4">
+  <link rel="stylesheet" href="/static/css/styles.css?v=5">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20%22100%22%20%22100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
 </head>
 <body>
@@ -119,6 +119,7 @@
           <label for="select-sort-by">Ordina per:</label>
           <select id="select-sort-by" class="form-select">
             <option value="date_added">📅 Ordine di aggiunta Watchlist</option>
+            <option value="runtime">⏱️ Durata film</option>
             <option value="release_year">🎬 Anno di rilascio del film</option>
             <option value="imdb_score">⭐ Voto IMDb / Critica</option>
             <option value="title">🔤 Titolo alfabetico</option>
@@ -358,6 +359,6 @@
   <div id="toast-container" class="toast-container"></div>
 
   <!-- SCRIPTS WITH CACHE BUSTING -->
-  <script src="/static/js/app.js?v=3"></script>
+  <script src="/static/js/app.js?v=4"></script>
 </body>
 </html>
