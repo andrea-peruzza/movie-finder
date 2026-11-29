@@ -29,6 +29,7 @@ def init_db():
         jw_title TEXT,
         jw_year INTEGER,
         runtime INTEGER,
+        director TEXT,
         poster_url TEXT,
         imdb_score REAL,
         genres TEXT,
@@ -37,11 +38,13 @@ def init_db():
     )
     """)
 
-    # Migration: ensure runtime column exists
+    # Migration: ensure runtime and director columns exist
     cursor.execute("PRAGMA table_info(movies)")
     columns = [row["name"] for row in cursor.fetchall()]
     if "runtime" not in columns:
         cursor.execute("ALTER TABLE movies ADD COLUMN runtime INTEGER")
+    if "director" not in columns:
+        cursor.execute("ALTER TABLE movies ADD COLUMN director TEXT")
     
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS offers (
@@ -197,6 +200,7 @@ def update_movie_justwatch_data(
     jw_title: Optional[str] = None,
     jw_year: Optional[int] = None,
     runtime: Optional[int] = None,
+    director: Optional[str] = None,
     poster_url: Optional[str] = None,
     imdb_score: Optional[float] = None,
     genres: Optional[List[str]] = None,
@@ -217,6 +221,7 @@ def update_movie_justwatch_data(
             jw_title = ?,
             jw_year = ?,
             runtime = ?,
+            director = ?,
             poster_url = ?,
             imdb_score = ?,
             genres = ?,
@@ -224,7 +229,7 @@ def update_movie_justwatch_data(
             updated_at = ?
         WHERE id = ?
         """,
-        (status, jw_id, jw_title, jw_year, runtime, poster_url, imdb_score, genres_json, overview, now_str, movie_id)
+        (status, jw_id, jw_title, jw_year, runtime, director, poster_url, imdb_score, genres_json, overview, now_str, movie_id)
     )
     
     # Replace offers

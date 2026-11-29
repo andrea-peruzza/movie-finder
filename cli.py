@@ -59,6 +59,7 @@ async def process_films(movies_data: List[dict]):
                     jw_title=res["jw_title"],
                     jw_year=res["jw_year"],
                     runtime=res.get("runtime"),
+                    director=res.get("director"),
                     poster_url=res["poster_url"],
                     imdb_score=res["imdb_score"],
                     genres=res["genres"],

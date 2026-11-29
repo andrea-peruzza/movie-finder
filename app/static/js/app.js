@@ -387,6 +387,15 @@ function createMovieCard(movie) {
   titleH3.title = movie.jw_title && movie.jw_title !== movie.title ? `${movie.title} (JustWatch: ${movie.jw_title})` : movie.title;
   titleArea.appendChild(titleH3);
 
+  // Director
+  if (movie.director) {
+    const directorSpan = document.createElement('div');
+    directorSpan.className = 'card-director';
+    directorSpan.textContent = `di ${movie.director}`;
+    directorSpan.title = `Regia: ${movie.director}`;
+    titleArea.appendChild(directorSpan);
+  }
+
   const meta = document.createElement('div');
   meta.className = 'card-meta';
   const displayYear = movie.release_year || movie.jw_year;

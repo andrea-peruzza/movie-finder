@@ -21,4 +21,4 @@ if __name__ == "__main__":
     if "--no-browser" not in sys.argv:
         threading.Thread(target=open_browser, args=(port,), daemon=True).start()
         
-    uvicorn.run("app.main:app", host="127.0.0.1", port=port, reload=False, log_level="warning")
+    uvicorn.run("app.main:app", host="127.0.0.1", port=port, reload=False, log_level="info")

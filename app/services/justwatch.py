@@ -87,12 +87,20 @@ query GetSearchTitles($country: Country!, $languageIt: Language!, $languageEn: L
             shortName
             translation(language: $languageIt)
           }
+          credits {
+            role
+            name
+          }
         }
         contentEn: content(country: $country, language: $languageEn) {
           title
           originalReleaseYear
           originalTitle
           runtime
+          credits {
+            role
+            name
+          }
         }
         offers(country: $country, platform: WEB) {
           monetizationType
@@ -239,6 +247,13 @@ async def search_justwatch(
                 if genre_name and genre_name not in genres:
                     genres.append(genre_name)
 
+        # Parse director from credits
+        director = None
+        credits_list = content.get("credits") or (best_node.get("contentEn") or {}).get("credits") or []
+        directors = [c.get("name") for c in credits_list if (c.get("role") or "").upper() == "DIRECTOR" and c.get("name")]
+        if directors:
+            director = ", ".join(directors)
+
         # Parse scoring
         scoring = content.get("scoring") or {}
         imdb_score = scoring.get("imdbScore")
@@ -281,6 +296,7 @@ async def search_justwatch(
             "jw_title": content.get("title"),
             "jw_year": content.get("originalReleaseYear"),
             "runtime": content.get("runtime") or (best_node.get("contentEn") or {}).get("runtime"),
+            "director": director,
             "poster_url": poster_url,
             "imdb_score": imdb_score,
             "genres": genres,
